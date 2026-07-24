@@ -8,6 +8,7 @@ import org.springframework.context.support.ClassPathXmlApplicationContext;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 @Repository
@@ -51,6 +52,24 @@ public class EmployeeDao {
             if (employee.getId().equals(updatedEmployee.getId())) {
 
                 EMPLOYEE_LIST.set(i, updatedEmployee);
+                return;
+            }
+        }
+
+        throw new EmployeeNotFoundException();
+    }
+
+    public void deleteEmployee(int id) throws EmployeeNotFoundException {
+
+        Iterator<Employee> iterator = EMPLOYEE_LIST.iterator();
+
+        while (iterator.hasNext()) {
+
+            Employee employee = iterator.next();
+
+            if (employee.getId().equals(id)) {
+
+                iterator.remove();
                 return;
             }
         }

@@ -55,4 +55,13 @@ public class EmployeeService {
 
         LOGGER.info("END");
     }
+
+    public void deleteEmployee(int id) throws EmployeeNotFoundException {
+
+        LOGGER.info("START");
+
+        employeeDao.deleteEmployee(id);
+
+        LOGGER.info("END");
+    }
 }

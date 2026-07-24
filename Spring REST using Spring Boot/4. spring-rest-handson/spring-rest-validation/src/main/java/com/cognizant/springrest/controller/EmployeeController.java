@@ -28,4 +28,11 @@ public class EmployeeController {
 
         employeeService.updateEmployee(employee);
     }
+
+    @DeleteMapping("/{id}")
+    public void deleteEmployee(@PathVariable int id)
+            throws EmployeeNotFoundException {
+
+        employeeService.deleteEmployee(id);
+    }
 }
