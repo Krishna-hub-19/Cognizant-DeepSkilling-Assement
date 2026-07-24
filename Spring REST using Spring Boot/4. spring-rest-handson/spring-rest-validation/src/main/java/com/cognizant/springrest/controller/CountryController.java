@@ -3,10 +3,7 @@ package com.cognizant.springrest.controller;
 import com.cognizant.springrest.Country;
 import com.cognizant.springrest.service.CountryService;
 import com.cognizant.springrest.service.exception.CountryNotFoundException;
-import jakarta.validation.ConstraintViolation;
-import jakarta.validation.Validation;
-import jakarta.validation.Validator;
-import jakarta.validation.ValidatorFactory;
+import jakarta.validation.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -83,10 +80,11 @@ public class CountryController {
     }
 
     @PostMapping
-    public Country addCountry(@RequestBody Country country) {
+    public Country addCountry(@RequestBody @Valid Country country){
 
         LOGGER.info("START");
 
+        /*
         ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
         Validator validator = factory.getValidator();
 
@@ -104,6 +102,7 @@ public class CountryController {
                     errors.toString()
             );
         }
+         */
 
         LOGGER.debug("Country : {}", country);
 
