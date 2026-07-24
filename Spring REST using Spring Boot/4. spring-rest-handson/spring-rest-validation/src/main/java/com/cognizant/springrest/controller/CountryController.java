@@ -76,9 +76,14 @@ public class CountryController {
     }
 
     @PostMapping
-    public void addCountry() {
+    public Country addCountry(@RequestBody Country country) {
 
         LOGGER.info("START");
 
+        LOGGER.debug("Country : {}", country);
+
+        LOGGER.info("END");
+
+        return country;
     }
 }
