@@ -1,5 +1,7 @@
 package com.cognizant.springlearn.controller;
 
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -22,10 +24,40 @@ public class AuthenticationController {
         LOGGER.info("START");
         LOGGER.debug("Authorization Header: {}", authHeader);
 
+        String user = getUser(authHeader);
+        LOGGER.debug("User: {}", user);
+
         Map<String, String> map = new HashMap<>();
+        map.put("token", "");
 
         LOGGER.info("END");
 
         return map;
+    }
+
+    private String getUser(String authHeader) {
+
+        LOGGER.info("START");
+
+        // Remove "Basic "
+        String encodedCredentials = authHeader.substring(6);
+
+        LOGGER.debug("Encoded Credentials : {}", encodedCredentials);
+
+        // Decode Base64
+        byte[] decodedBytes = Base64.getDecoder().decode(encodedCredentials);
+
+        String credentials = new String(decodedBytes, StandardCharsets.UTF_8);
+
+        LOGGER.debug("Decoded Credentials : {}", credentials);
+
+        // Extract username
+        String user = credentials.substring(0, credentials.indexOf(":"));
+
+        LOGGER.debug("User : {}", user);
+
+        LOGGER.info("END");
+
+        return user;
     }
 }
