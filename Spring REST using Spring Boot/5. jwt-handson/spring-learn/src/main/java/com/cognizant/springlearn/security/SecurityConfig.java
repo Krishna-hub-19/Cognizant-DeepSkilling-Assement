@@ -48,8 +48,12 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/countries").hasRole("USER")
-                        .anyRequest().authenticated())
+                        .requestMatchers("/authenticate")
+                        .hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/countries")
+                        .hasRole("USER")
+                        .anyRequest()
+                        .authenticated())
                 .httpBasic(Customizer.withDefaults());
 
         return http.build();
